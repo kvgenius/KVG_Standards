@@ -162,6 +162,13 @@ the relocatable SQLite database, and are write-only in the UI. See [`secrets.md`
 
 Every repo and the organization requires approval before workflows run for fork pull requests from all external contributors. Private repos can't be set (GitHub rejects it). See [`fork-pr-approval.md`](fork-pr-approval.md).
 
+## Agent Board handoffs
+
+Every in-scope app repo's `CLAUDE.md` carries a managed block telling agents (cloud sessions
+included) to read their repo's lane on the Shipwatch Agent Board and post a handoff through the
+kvg-mcp-gateway `board_*` tools. A workflow here opens the PRs that add and refresh it. See
+[`agent-board.md`](agent-board.md); the repo list is [`agent-board-repos.txt`](agent-board-repos.txt).
+
 ## Electron application menu
 
 Electron apps replace the noisy default menu bar (File/Edit/View/Window/Help,

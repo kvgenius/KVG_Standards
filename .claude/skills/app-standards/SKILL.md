@@ -9,7 +9,7 @@ Source of truth: [kvgenius/KVG_Standards](https://github.com/kvgenius/KVG_Standa
 This skill is a checklist, not a copy of the standard — always defer to that
 repo's current `README.md` / `themes-versioning.md` /
 `update-check-versioning.md` / `licensing.md` / `db-location-versioning.md`
-/ `electron-menu.md` / `secrets.md` / `game-repos.md` / `deb-packaging.md` / `node-service-deb.md` / `go-service-deb.md` / `holocron-auto-install.md` / `holocron-deploy.md` / `.github/workflows/` over anything
+/ `electron-menu.md` / `secrets.md` / `game-repos.md` / `deb-packaging.md` / `node-service-deb.md` / `go-service-deb.md` / `holocron-auto-install.md` / `holocron-deploy.md` / `agent-board.md` / `.github/workflows/` over anything
 cached here.
 
 ## Docs must point back here
@@ -646,6 +646,18 @@ Source of truth: [`fork-pr-approval.md`](https://github.com/kvgenius/KVG_Standar
 
 - The org and every public repo require approval for fork pull request workflows from **all external contributors** (`all_external_contributors`). Private repos can't be set (GitHub returns 422), so skip them.
 - Audit: `gh api /repos/kvgenius/<repo>/actions/permissions/fork-pr-contributor-approval --jq .approval_policy` must print `all_external_contributors`. Never loosen it.
+
+## Agent Board handoffs
+
+Source of truth: [`agent-board.md`](https://github.com/kvgenius/KVG_Standards/blob/main/agent-board.md).
+
+- Every repo in `agent-board-repos.txt` has a managed block in its `CLAUDE.md`, between
+  `<!-- kvg-standards:agent-board:start -->` and `<!-- kvg-standards:agent-board:end -->`, identical to
+  `templates/agent-board-block.md`. It's installed by the `sync-agent-board.yml` workflow (PRs left open
+  for the owner), never hand-edited in the repo.
+- Audit: compare the block in the repo's `CLAUDE.md` with the template. **Violation to flag:** missing or
+  stale block with no open sync PR (branch `kvg-standards/agent-board`). A new app repo is added to
+  `agent-board-repos.txt` as part of being created.
 
 ## Per-repo TODO.md
 

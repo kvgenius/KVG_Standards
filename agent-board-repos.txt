@@ -30,3 +30,10 @@ kvgenius/RecipeViewer
 kvgenius/Netwatch
 kvgenius/Holocron
 kvgenius/ColorBookForge
+# Added 2026-12-17 after checking repos created in the last ~8 weeks. These are
+# apps/services but not on the owner's auto-merge list, so their sync PRs stay open.
+kvgenius/Playtime-ROI
+kvgenius/kvg-mcp-gateway
+kvgenius/directory-engine
+# Looked at and left out: recipes (markdown content, no code), KVG_Specs (specs
+# repo, no code), track-timeline (not in the owner's in-scope list; add it here if it is one).

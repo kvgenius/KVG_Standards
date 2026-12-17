@@ -1,0 +1,39 @@
+# Repos that get the managed Agent Board block in their CLAUDE.md
+# (see agent-board.md). One "owner/repo" per line; blank lines and # comments
+# are ignored. This is the list to edit when an app joins or leaves.
+#
+# Mirrors the "in-scope apps" list in the owner's global CLAUDE.md (the repos
+# agents ship to). Not included on purpose: KVG_Standards itself (this repo),
+# gameshell-deploy, gameshell-framework, card-judge (owner reviews those by
+# hand), and forks/archived/experimental repos.
+kvgenius/KVGrainy
+kvgenius/KVGroove
+kvgenius/Sweeper
+kvgenius/KVG_Converter
+kvgenius/KVGenius
+kvgenius/KVGauge
+kvgenius/timeline-trivia
+kvgenius/TrackDraft
+kvgenius/airport
+kvgenius/KVG_RGB
+kvgenius/radbot
+kvgenius/RolePlaymate
+kvgenius/FileShuttle
+kvgenius/Bracketeer
+kvgenius/hArdpoInt
+kvgenius/Shipwatch
+kvgenius/wf2s
+kvgenius/KVGuzzler
+kvgenius/SoSmartButNeverPunctual
+kvgenius/RecipeConnector
+kvgenius/RecipeViewer
+kvgenius/Netwatch
+kvgenius/Holocron
+kvgenius/ColorBookForge
+# Added 2026-12-17 after checking repos created in the last ~8 weeks. These are
+# apps/services but not on the owner's auto-merge list, so their sync PRs stay open.
+kvgenius/Playtime-ROI
+kvgenius/kvg-mcp-gateway
+kvgenius/directory-engine
+# Looked at and left out: recipes (markdown content, no code), KVG_Specs (specs
+# repo, no code), track-timeline (not in the owner's in-scope list; add it here if it is one).

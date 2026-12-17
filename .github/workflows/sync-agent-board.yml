@@ -1,0 +1,64 @@
+name: Sync Agent Board block
+
+# Pushes the managed Agent Board block (templates/agent-board-block.md) into the
+# CLAUDE.md of every repo in agent-board-repos.txt, as one PR per repo, so cloud
+# Claude Code sessions (which only see a repo's own files) follow the rule too.
+# Idempotent: no PR when a repo's block is current; text outside the markers is
+# never touched. See agent-board.md.
+#
+# Needs the repo secret AGENT_BOARD_SYNC_TOKEN (a fine-grained PAT on the
+# kvgenius org: Contents + Pull requests read/write, on the listed repos).
+# Without it the scheduled/push runs skip with a notice; a manual run fails.
+# Deliberately NOT a reusable workflow: it runs here, not in consumer repos.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only print the planned changes'
+        type: boolean
+        default: true
+      only:
+        description: 'Optional comma-separated owner/repo subset'
+        type: string
+        default: ''
+  push:
+    branches: [main]
+    paths:
+      - templates/agent-board-block.md
+      - agent-board-repos.txt
+      - scripts/sync_agent_board.py
+      - .github/workflows/sync-agent-board.yml
+  schedule:
+    - cron: '17 6 * * 1'   # weekly: catches repos whose block was edited or removed
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-agent-board
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        run: python3 -m unittest scripts/test_sync_agent_board.py
+      - name: Sync
+        env:
+          GH_TOKEN: ${{ secrets.AGENT_BOARD_SYNC_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.only || '' }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::AGENT_BOARD_SYNC_TOKEN is not set; nothing synced."
+            [ "$EVENT" = "workflow_dispatch" ] && exit 1
+            exit 0
+          fi
+          args=()
+          [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
+          [ -n "$ONLY" ] && args+=(--only "$ONLY")
+          python3 scripts/sync_agent_board.py "${args[@]}"

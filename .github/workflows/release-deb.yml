@@ -280,8 +280,13 @@ jobs:
           esac
           sudo apt-get remove -y "$PACKAGE_NAME"
           if command -v "$COMMAND_NAME" >/dev/null; then echo "$COMMAND_NAME is still installed after removing the package" >&2; exit 1; fi
-          # Purge too, so the postrm purge path has run once before a release ships.
-          sudo apt-get purge -y "$PACKAGE_NAME"
+          # Purge too, so the postrm purge path has run once before a release ships. dpkg, not apt-get: a package
+          # with no conffiles leaves nothing behind after the remove, and apt-get purge then fails with "Unable to
+          # locate package"; dpkg --purge runs postrm purge when something is left and is a no-op otherwise.
+          sudo dpkg --purge "$PACKAGE_NAME"
+          case "$(dpkg-query -W -f='${Status}' "$PACKAGE_NAME" 2>/dev/null || true)" in
+            *" installed"|*" config-files") echo "$PACKAGE_NAME is still known to dpkg after the purge" >&2; exit 1 ;;
+          esac
 
       - uses: actions/upload-artifact@v4
         with:
